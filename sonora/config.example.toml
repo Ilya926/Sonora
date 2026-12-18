@@ -1,0 +1,16 @@
+# Windows: %APPDATA%\sonora\config.toml  (создаётся при первом запуске)
+
+[soundcloud]
+# Ключи приложения: https://developers.soundcloud.com
+# По документации SoundCloud для регистрации приложения нужен аккаунт Artist Pro.
+client_id = ""
+client_secret = ""
+
+# Порт для входа через аккаунт. В настройках приложения SoundCloud в поле Redirect URI
+# впишите ровно: http://127.0.0.1:53682/callback   (если меняете порт здесь, меняйте и там)
+redirect_port = 53682
+
+[discord]
+# https://discord.com/developers/applications -> New Application.
+# Имя приложения покажется в статусе как «Слушает <имя>». Скопируйте Application ID.
+app_id = ""
