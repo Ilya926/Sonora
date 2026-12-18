@@ -2,8 +2,8 @@ name: Build Windows EXE
 
 on:
   push:
-    branches: [ "main" ] # или "master", если ваша основная ветка так называется
-  workflow_dispatch:      # позволяет запустить сборку вручную из вкладки Actions
+    branches: [ "main" ]
+  workflow_dispatch:
 
 jobs:
   build:
@@ -20,12 +20,15 @@ jobs:
 
       - name: Cache dependencies
         uses: Swatinem/rust-cache@v2
+        with:
+          workspaces: "sonora -> target"
 
       - name: Build release binary
+        working-directory: sonora
         run: cargo build --release --target x86_64-pc-windows-msvc
 
       - name: Upload EXE artifact
         uses: actions/upload-artifact@v4
         with:
           name: sonora-windows-exe
-          path: target/x86_64-pc-windows-msvc/release/sonora.exe
+          path: sonora/target/x86_64-pc-windows-msvc/release/sonora.exe
